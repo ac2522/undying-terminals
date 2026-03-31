@@ -1,0 +1,104 @@
+{
+  "name": "undying-terminals",
+  "displayName": "Undying Terminals",
+  "description": "Persist and restore VS Code terminal sessions across crashes, shutdowns, and restarts — with special support for Claude Code session resumption.",
+  "version": "0.1.0",
+  "publisher": "undying",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "keywords": [
+    "terminal",
+    "session",
+    "restore",
+    "persist",
+    "claude",
+    "claude-code",
+    "tmux",
+    "crash",
+    "recovery"
+  ],
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "undyingTerminals.saveNow",
+        "title": "Undying Terminals: Save All Sessions Now"
+      },
+      {
+        "command": "undyingTerminals.restoreAll",
+        "title": "Undying Terminals: Restore All Saved Sessions"
+      },
+      {
+        "command": "undyingTerminals.clearSaved",
+        "title": "Undying Terminals: Clear All Saved Sessions"
+      },
+      {
+        "command": "undyingTerminals.showStatus",
+        "title": "Undying Terminals: Show Session Status"
+      }
+    ],
+    "configuration": {
+      "title": "Undying Terminals",
+      "properties": {
+        "undyingTerminals.enableAutoRestore": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically restore terminal sessions when VS Code starts."
+        },
+        "undyingTerminals.enableAutoSave": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically save terminal sessions periodically and on close."
+        },
+        "undyingTerminals.pollIntervalSeconds": {
+          "type": "number",
+          "default": 10,
+          "description": "How often (in seconds) to poll terminal processes for session detection."
+        },
+        "undyingTerminals.resumeClaudeSessions": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically resume Claude Code sessions using --resume flag."
+        },
+        "undyingTerminals.maxSavedSessions": {
+          "type": "number",
+          "default": 50,
+          "description": "Maximum number of terminal sessions to save."
+        },
+        "undyingTerminals.restoreDelay": {
+          "type": "number",
+          "default": 500,
+          "description": "Delay in milliseconds between restoring each terminal (for stability)."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js",
+    "test:unit": "npx jest --config jest.config.js",
+    "pretest": "npm run compile"
+  },
+  "devDependencies": {
+    "@types/jest": "^29.5.12",
+    "@types/node": "^20.11.0",
+    "@types/vscode": "^1.85.0",
+    "@typescript-eslint/eslint-plugin": "^7.0.0",
+    "@typescript-eslint/parser": "^7.0.0",
+    "eslint": "^8.56.0",
+    "jest": "^29.7.0",
+    "ts-jest": "^29.1.2",
+    "typescript": "^5.3.3"
+  }
+}
